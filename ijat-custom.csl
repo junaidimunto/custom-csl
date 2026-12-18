@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US" demote-non-dropping-particle="never">
+  <info>
+    <title>International Journal of Agricultural Technology (custom, from guideline screenshot)</title>
+    <title-short>IJAT-custom</title-short>
+    <id>http://www.zotero.org/styles/ijat-custom</id>
+    <link href="http://www.zotero.org/styles/ijat-custom" rel="self"/>
+    <category citation-format="author-date"/>
+    <category field="biology"/>
+    <summary>Author-date style: Surname, I. I. and Surname, I. I. (Year). Title. Journal, volume:pages.</summary>
+    <updated>2026-12-18T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <locale xml:lang="en">
+    <terms>
+      <term name="page-range-delimiter">-</term>
+    </terms>
+  </locale>
+
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="never" initialize-with=". " name-as-sort-order="all" sort-separator=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="editor">
+    <names variable="editor" suffix=" ed.">
+      <name initialize-with="" name-as-sort-order="all" sort-separator=" " delimiter=", " and="text" delimiter-precedes-last="never"/>
+    </names>
+  </macro>
+
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="source">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=", " suffix=".">
+          <text variable="container-title"/>
+          <group delimiter=":">
+            <text variable="volume"/>
+            <text variable="page"/>
+          </group>
+        </group>
+      </if>
+      <else-if type="chapter" match="any">
+        <group delimiter=" " suffix=".">
+          <text term="in" text-case="capitalize-first" suffix=":"/>
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text macro="editor"/>
+              <text variable="container-title"/>
+            </group>
+            <text variable="publisher-place"/>
+            <text variable="publisher"/>
+            <group delimiter="">
+              <text value="pp."/>
+              <text variable="page"/>
+            </group>
+          </group>
+        </group>
+      </else-if>
+      <else-if type="paper-conference" match="any">
+        <group delimiter=", " suffix=".">
+          <text variable="container-title"/>
+          <text variable="event"/>
+          <text variable="event-place"/>
+          <group delimiter=" ">
+            <text variable="page"/>
+            <text value="p."/>
+          </group>
+        </group>
+      </else-if>
+      <else-if type="thesis" match="any">
+        <group delimiter=" ">
+          <text variable="genre" prefix="(" suffix=")."/>
+          <group delimiter=", " suffix=".">
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+          </group>
+        </group>
+      </else-if>
+      <else-if type="book" match="any">
+        <group delimiter=", " suffix=".">
+          <text variable="publisher-place"/>
+          <text variable="publisher"/>
+        </group>
+      </else-if>
+      <else-if type="webpage post-weblog" match="any">
+        <group delimiter=" ">
+          <text variable="container-title" suffix="."/>
+          <group delimiter=" ">
+            <text value="Retrieved from"/>
+            <text variable="URL"/>
+          </group>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=", " suffix=".">
+          <text variable="container-title"/>
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <sort>
+      <key macro="year"/>
+      <key macro="author-short"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="author-short"/>
+        <text macro="year"/>
+      </group>
+    </layout>
+  </citation>
+
+  <bibliography hanging-indent="false" et-al-min="100" et-al-use-first="99">
+    <sort>
+      <key macro="author"/>
+      <key macro="year"/>
+    </sort>
+    <layout suffix="">
+      <group delimiter=" ">
+        <text macro="author"/>
+        <group prefix="(" suffix=").">
+          <text macro="year"/>
+          <text variable="year-suffix"/>
+        </group>
+        <text variable="title" suffix="."/>
+        <text macro="source"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>
